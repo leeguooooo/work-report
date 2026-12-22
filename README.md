@@ -53,6 +53,28 @@ scripts/git_today_commits.sh --root /path/to/your/workspace
 export WORK_REPORT_ROOT=/path/to/your/workspace
 ```
 
+### 日报采集脚本
+
+`scripts/daily_collect.py` 一次取齐写日报的素材：已发日报、合并、发版、其他仓库提交、改过的飞书文档、资料目录和发出的飞书消息。需要 Python 3.9+；飞书部分需要已登录的 `lark-cli`，不配就跳过。
+
+配置写在 `~/.config/work-report/config.json`，都可以省略：
+
+| 字段 | 含义 |
+|---|---|
+| `root` | 扫描的根目录 |
+| `main_repo` | 代码只经合并进部署分支的主仓库，相对 `root` 的路径 |
+| `deploy_branch` / `release_branch` | 主仓库的部署分支（默认 `main`）、生产分支 |
+| `authors` | 算作自己的 git 作者名，默认取 `git config --global user.name` |
+| `merge_author` | 合并提交的作者或 fork 所有者的名字，模糊匹配 |
+| `lark_open_id` | 自己的飞书 open_id |
+| `ignore_chats` | 不看的会话 ID |
+
+主仓库第一次用，先把起点的提交 sha 写进 `~/.config/work-report/cutoffs/<仓库名>.<部署分支>`。日报定稿后跑 `scripts/daily_collect.py --mark`。
+
+自己的写法、分组和发送位置写在 `~/.config/work-report/rules.md`，更新技能不会覆盖它。
+
+采集结果含聊天内容。长随机串会打码，但不保证认出所有口令，别把输出发出去。
+
 ## 使用
 
 在 Codex 中可直接说：

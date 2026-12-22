@@ -5,6 +5,25 @@ description: Write a daily or weekly work report using git commits. Use when the
 
 # Work Report
 
+## Daily report: collect first
+
+If `~/.config/work-report/rules.md` exists, read it before writing. It holds the user's own rules (grouping, where to post, wording) and overrides this file.
+
+```bash
+scripts/daily_collect.py            # gather everything since the last finalized report; save the output to a file and read all of it
+scripts/daily_collect.py --mark     # after the user accepts the report: move the cutoff to the moment of that collection
+```
+
+It prints previous reports, merges into the deploy branch, releases, commits in other repos, edited Lark docs, notes folders, and sent Lark messages. Settings are in `~/.config/work-report/config.json` (see README).
+
+- Include work that left no merged commit: investigations, operations, plans, documents, reviewing others' code, open PRs.
+- State progress truthfully: commits marked 未合 are "PR 已提，待上线", plans not carried out are "待执行".
+- Drop items already in a previous report.
+- If the last section (读取问题) lists failures, fill the gap or tell the user what is missing.
+- Never put secrets, unfixed vulnerability details or links to restricted documents in a report. Masking in the script is best effort.
+
+Without this setup, use the commit scan below.
+
 ## Workflow
 
 - Determine local date and format as `MM.DD` (no year).

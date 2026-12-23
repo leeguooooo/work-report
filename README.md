@@ -2,6 +2,16 @@
 
 基于 git 活动生成日报/周报，支持多仓库与项目分组。
 
+<p align="center">
+  <a href="#安装">安装</a> · <a href="#配置">配置</a> · <a href="#使用">使用</a> · <a href="#输出格式">输出格式</a>
+</p>
+
+**第一次生成日报**
+
+安装后，在技能目录运行 `scripts/git_today_commits.sh --root /path/to/repos --period daily --group-by-repo`，把路径换成存放各仓库的父目录。只看一个项目时，用 `--repo` 指定它。
+
+如果使用 `daily_collect.py` 按提交划分日报范围，先核对各仓库的起点和本次覆盖的提交。定稿后再加 `--mark`，否则下次收集可能跳过还没写进日报的内容。
+
 ## 安装
 
 ### Codex CLI

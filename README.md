@@ -49,7 +49,6 @@ Cursor 不支持 `.skill` 直接安装。建议：
 ## 配置
 
 重要提示：支持显式 `--root`（或使用 `--repo` 指定单仓库），也支持隐式设置 `WORK_REPORT_ROOT`/`CODEX_WORK_ROOT`；未提供任何根目录会报错。
-重要提示：Codex 需将 /Approval mode 设为 Agent(full access) 才能正常运行本技能。
 
 示例：
 
@@ -62,6 +61,14 @@ scripts/git_today_commits.sh --root /path/to/your/workspace
 ```
 export WORK_REPORT_ROOT=/path/to/your/workspace
 ```
+
+### Codex 的权限
+
+不用开 Full Access，默认权限就行：
+
+- 只扫描提交（`git_today_commits.sh`）：只读本机仓库，不联网，沙箱里能直接跑。
+- 采集脚本（`daily_collect.py`、`merged_since_cutoff.sh`）：要联网 `git fetch`，配了飞书还会用 `lark-cli` 读你的日报、文档和消息，并在 `~/.config/work-report` 记下采集到哪里。Codex 会问你是否允许这条命令，同意这一次就行。
+- 发日报：先看内容和要发的群，再同意发送那条命令。
 
 ### 日报采集脚本
 
